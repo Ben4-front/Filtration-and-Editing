@@ -1,4 +1,4 @@
-import { FormEvent } from 'react';
+import React from 'react';
 import { nanoid } from '@reduxjs/toolkit';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { setFormField, cancelEditing, setValidationError } from '../features/services/formSlice';
@@ -29,8 +29,8 @@ export default function ServiceForm() {
     return isValid;
   };
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+    const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+      e.preventDefault();
 
     if (!validateForm()) return;
 
